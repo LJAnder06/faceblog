@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from dotenv import load_dotenv
-from model import db, Blogs
+from model import db, Blogs, User
 import os
+from datetime import datetime, timezone
+from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv(
@@ -12,13 +14,56 @@ db.init_app(app)
 with app.app_context():
     db.create_all()
 
+login_manager=LoginManager()
+login_manager.init_app(app)
+login_manager.login='login'
+@login_manager.user_loader
+def loaduser(userid):
+    return db.session.get(User, int(userid))
+
+@app.route('/signup', methods=['GET','POST'])
+def register():
+    if request.method=='POST':
+        user=User(
+            username=request.form['username'],
+            email=request.form['email'],
+            password=request.form['password']
+        )
+        db.session.add(user)
+        db.session.commit()
+        flash('Account created')
+        return render_template(url_for('profile'))
+    if request.method=='GET':
+        return render_template('signup.html')
+
+@app.route('/login', methods=['GET','POST'])
+def login():
+    if request.method=='POST':
+        user=User.query.filter_by(
+            username=request.form['username']
+        ).first()
+        if user and user.password==request.form['password']:
+            login_user(user)
+            return redirect(url_for('profile'))
+        flash('incorrect credentials')
+    return render_template('login.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('home'))
+
 @app.route('/')
 def home():
-    return render_template('home.html')
+    posts = Blogs.query.order_by(Blogs.datetime.desc()).all()
+    return render_template('home.html', posts=posts)
 
 @app.route('/profile')
+@login_required
 def profile():
-    return render_template('profile.html')
+    posts = Blogs.query.order_by(Blogs.datetime.desc()).all()
+    return render_template('profile.html', posts=posts)
 
 @app.route('/addpost', methods=['GET', 'POST'])
 def addpost():
@@ -27,12 +72,10 @@ def addpost():
             header = request.form['header']
             tags = request.form['tags']
             blog = request.form['blog']
-            datetime = request.form['datetime']
             newblog = Blogs(
                 header=header,
                 tags=tags,
-                blog=blog,
-                datetime=datetime
+                blog=blog
             )
             db.session.add(newblog)
             db.session.commit()
@@ -40,7 +83,7 @@ def addpost():
             return redirect(url_for('home'))
         except Exception as e:
             db.session.rollback()
-            flash('Error adding post!', 'danger')
+            flash('Error')
     return render_template('addpost.html')
 
 if __name__ == '__main__':

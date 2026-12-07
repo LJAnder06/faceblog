@@ -1,0 +1,7 @@
+#blog {
+    width: 100%;
+    max-width: 800px;
+    min-height: 300px;
+    box-sizing: border-box;
+    resize: vertical;
+}

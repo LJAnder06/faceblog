@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from model import db, Blogs, User
 import os
 from datetime import datetime, timezone
-from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin
+from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin, current_user
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv(
@@ -32,7 +32,7 @@ def register():
         db.session.add(user)
         db.session.commit()
         flash('Account created')
-        return render_template(url_for('profile'))
+        return redirect(url_for('login'))
     if request.method=='GET':
         return render_template('signup.html')
 
@@ -48,11 +48,14 @@ def login():
         flash('incorrect credentials')
     return render_template('login.html')
 
-@app.route('/logout')
+@app.route('/logout', methods=['GET','POST'])
 @login_required
 def logout():
-    logout_user()
-    return redirect(url_for('home'))
+    if request.method=='POST':
+        logout_user()
+        return redirect(url_for('home'))
+    if request.method=='GET':
+        return render_template('logout.html')
 
 @app.route('/')
 def home():
@@ -66,9 +69,11 @@ def profile():
     return render_template('profile.html', posts=posts)
 
 @app.route('/addpost', methods=['GET', 'POST'])
+@login_required
 def addpost():
     if request.method == 'POST':
         try:
+            user = current_user
             header = request.form['header']
             tags = request.form['tags']
             blog = request.form['blog']

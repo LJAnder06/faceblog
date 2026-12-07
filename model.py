@@ -6,8 +6,9 @@ db = SQLAlchemy()
 
 class Blogs(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    ##user = 
     header = db.Column(db.String(200), nullable=False)
-    tags = db.Column(db.String(200))
+    tags = db.Column(db.String(200), nullable=False)
     blog = db.Column(db.Text, nullable=False)
     datetime = db.Column(
         db.DateTime(timezone=True),

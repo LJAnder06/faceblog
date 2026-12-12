@@ -3,9 +3,10 @@
 {% for post in posts %}
 <article>
     <h1>{{post.header}}</h1>
-    <small>{{post.datetime}}</small>
+    <small>posted by {{post.user.username}} at {{post.datetime}}</small>
     <P><strong>{{post.tags}}</strong></P>
     <P>{{post.blog}}</P>
+    <a href="{{url_for('post', post_id=post.id)}}">View comments</a>
 </article>
 {% endfor %}
 {% endblock %}

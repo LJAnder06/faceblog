@@ -5,53 +5,51 @@
 
     <label for="tagadd">Tags:</label>
     <div id="tagbox"></div>
-    <input type="image" id="image" placeholder="Drop in your Pictures">
     <input type="text" id="tagadd" placeholder="Type your tags">
     <input type="hidden" name="tags" id="tags">
     <br><br>
 
     <label for="blog">Blog:</label><textarea id="blog" name="blog" rows="10" cols="30" required></textarea>
-    <button type="submit">Post!</button>
+    <button type="submit">Post</button>
 </form>
 <script>
     const tagadd=document.getElementById('tagadd');
     const tagbox=document.getElementById('tagbox');
     const taghidden=document.getElementById('tags');
     let tags=[];
-    function updateTags() {
+    function updtags() {
         tagbox.innerHTML='';
-        tags.forEach((tag, index) => {
+        tags.forEach((tag,index)=>{
             const chip=document.createElement('span');
             chip.textContent=tag+' ';
             const remove=document.createElement('button');
             remove.type='button';
             remove.textContent='x';
-            remove.addEventListener('click', ()=>{
+            remove.addEventListener('click',()=>{
                 tags.splice(index,1);
-                updateTags();
+                updtags();
             });
-        chip.appendChild(remove);
-        tagbox.appendChild(chip);
+            chip.appendChild(remove);
+            tagbox.appendChild(chip);
         });
         taghidden.value=tags.join(', ');
     }
-    function addTag() {
-        const tag=tagadd.value.trim().replace(/^#/,'');
-        if(tag&&!tags.includes(tag)){
+    function addtag() {
+        const tag=tagadd.value.trim();
+        if(tag!=''){
             tags.push(tag);
-            updateTags();
+            updtags();
+            tagadd.value='';
         }
-        tagadd.value='';
     }
     tagadd.addEventListener('keydown',(event)=>{
-        if (event.key===' '){
+        if(event.key==' '){
             event.preventDefault();
-            addTag();
+            addtag();
         }
     });
-    tagadd.addEventListener('blur', addTag);
     document.getElementById('posts').addEventListener('submit',()=>{
-        addTag();
+        addtag();
     });
 </script>
 {% endblock %}

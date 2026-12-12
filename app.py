@@ -1,9 +1,9 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from dotenv import load_dotenv
-from model import db, Blogs, User
+from model import db, Blogs, User, Comments
 import os
-from datetime import datetime, timezone
+from datetime import datetime
 from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin, current_user
 
 app = Flask(__name__)
@@ -16,7 +16,7 @@ with app.app_context():
 
 login_manager=LoginManager()
 login_manager.init_app(app)
-login_manager.login='login'
+login_manager.login_view='login'
 @login_manager.user_loader
 def loaduser(userid):
     return db.session.get(User, int(userid))
@@ -35,6 +35,21 @@ def register():
         return redirect(url_for('login'))
     if request.method=='GET':
         return render_template('signup.html')
+
+@app.route('/post/<int:post_id>', methods=['GET','POST'])
+@login_required
+def post(post_id):
+    post=db.session.get(Blogs,post_id)
+    if request.method=='POST':
+        text=request.form['text'].strip()
+        if text:
+            comment=Comments(
+                text=text,
+                blog=post,
+                user=current_user)
+            db.session.add(comment)
+            db.session.commit()
+    return render_template('post.html', post=post)
 
 @app.route('/login', methods=['GET','POST'])
 def login():
@@ -80,7 +95,8 @@ def addpost():
             newblog = Blogs(
                 header=header,
                 tags=tags,
-                blog=blog
+                blog=blog,
+                user=current_user
             )
             db.session.add(newblog)
             db.session.commit()

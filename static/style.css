@@ -1,7 +1,17 @@
-#blog {
-    width: 100%;
-    max-width: 800px;
-    min-height: 300px;
-    box-sizing: border-box;
-    resize: vertical;
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-color:#f2f2f2;
+    color:#222;
+}
+
+.head{
+    background-color:#ffffff;
+    border-bottom:2px solid #dddddd;
+}
+
+.nav{
+    max-width:900px;
+    margin:0 auto;
+    padding:15px 20px;
 }

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{%block content %}
+<article>
+    <h1>{{post.header}}</h1>
+    <small>posted by {{post.user.username}} at {{post.datetime}}</small>
+    <p><strong>{{post.tags}}</strong></p>
+    <p>{{post.blog}}</p>
+</article>
+<h2>Comments</h2>
+{% for comment in post.comments %}
+<article>
+    <strong>{{comment.user.username}}</strong>
+    <small>{{comment.datetime}}</small>
+    <p>{{comment.text}}</p>
+</article>
+{% endfor %}
+{% if current_user.is_authenticated %}
+<form method="POST">
+    <label for="text">Comment:</label>
+    <textarea id="text" name="text" required></textarea>
+    <button type="submit">Post</button>
+</form>
+{% else %}
+<p><a href="{{url_for('login')}}">log in</a> to comment</p>
+{% endif %}
+{% endblock %}

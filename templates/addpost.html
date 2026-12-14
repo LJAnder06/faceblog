@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{%block content %}
 <h2>Add Post</h2>
-<form method="post" id="posts">
+<form method="post" enctype="multipart/form-data" id="posts">
     <label for="header">Header:</label><input type="text" name="header" id="header" placeholder="Type your Header" required><br>
 
     <label for="tagadd">Tags:</label>
@@ -8,6 +8,8 @@
     <input type="text" id="tagadd" placeholder="Type your tags">
     <input type="hidden" name="tags" id="tags">
     <br><br>
+    <label for="image">Image</label>
+    <input type="file" name="image" id="image" accept="image/*">
 
     <label for="blog">Blog:</label><textarea id="blog" name="blog" rows="10" cols="30" required></textarea>
     <button type="submit">Post</button>

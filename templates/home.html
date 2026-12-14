@@ -5,6 +5,9 @@
     <h1>{{post.header}}</h1>
     <small>posted by {{post.user.username}} at {{post.datetime}}</small>
     <P><strong>{{post.tags}}</strong></P>
+    {% if post.image %}
+    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="Post image" width="300">
+    {% endif %}
     <P>{{post.blog}}</P>
     <a href="{{url_for('post', post_id=post.id)}}">View comments</a>
 </article>

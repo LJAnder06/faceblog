@@ -6,7 +6,18 @@
     <h1>{{post.header}}</h1>
     <small>{{post.datetime}}</small>
     <P><strong>{{post.tags}}</strong></P>
+    {% if post.image %}
+    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="Post image" width="300">
+    {% endif %}
     <P>{{post.blog}}</P>
 </article>
+<div class="post-actions">
+    <a href="{{url_for('editprofile')}}">Edit account</a>
+    <form method="POST"
+        action="{{url_for('deleteprofile')}}"
+        onsubmit="return confirm('Delete your account');">
+        <button type="submit">Delete account</button>
+    </form>
+</div>
 {% endfor %}
 {% endblock %}

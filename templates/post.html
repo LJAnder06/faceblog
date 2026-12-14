@@ -3,16 +3,12 @@
     <h1>{{post.header}}</h1>
     <small>posted by {{post.user.username}} at {{post.datetime}}</small>
     <p><strong>{{post.tags}}</strong></p>
+    {% if post.image %}
+    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="Post image" width="300">
+    {% endif %}
     <p>{{post.blog}}</p>
 </article>
 <h2>Comments</h2>
-{% for comment in post.comments %}
-<article>
-    <strong>{{comment.user.username}}</strong>
-    <small>{{comment.datetime}}</small>
-    <p>{{comment.text}}</p>
-</article>
-{% endfor %}
 {% if current_user.is_authenticated %}
 <form method="POST">
     <label for="text">Comment:</label>
@@ -22,4 +18,29 @@
 {% else %}
 <p><a href="{{url_for('login')}}">log in</a> to comment</p>
 {% endif %}
+{% if current_user.is_authenticated and current_user.id == post.userid %}
+<div class="post-actions">
+    <a href="{{ url_for('editpost', post_id=post.id) }}">Edit</a>
+    <form method="POST"
+        action="{{ url_for('deletepost', post_id=post.id) }}">
+        <button type="submit">Delete</button>
+    </form>
+</div>
+{% endif %}
+{% for comment in post.comments %}
+<article>
+    <strong>{{comment.user.username}}</strong>
+    <small>{{comment.date}}</small>
+    <p>{{comment.text}}</p>
+    {% if current_user.is_authenticated and current_user.id==comment.userid %}
+    <div class="post-actions">
+        <a href="{{url_for('editcomment',comment_id=comment.id)}}">Edit</a>
+        <form method="POST"
+            action="{{url_for('deletecomment',comment_id=comment.id)}}">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    {% endif %}
+</article>
+{% endfor %}
 {% endblock %}

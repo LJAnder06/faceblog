@@ -1,17 +1,259 @@
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background-color:#f2f2f2;
-    color:#222;
+body {
+    margin: 0;
+    background-color: #f2f4f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
 }
 
-.head{
-    background-color:#ffffff;
-    border-bottom:2px solid #dddddd;
+.head {
+    background-color: #ffffff;
+    border-bottom: 2px solid #dddddd;
 }
 
-.nav{
-    max-width:900px;
-    margin:0 auto;
-    padding:15px 20px;
+.nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.home {
+    color: #1c7ed6;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    margin-top: 10px;
+}
+
+.nav-links a {
+    display: inline-block;
+    margin-right: 15px;
+    color: #333333;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #1c7ed6;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+h1,
+h2 {
+    color: #222222;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+article {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    box-shadow: 1px 2px 4px #dddddd;
+}
+
+article h1 {
+    margin-top: 0;
+}
+
+article small {
+    color: #666666;
+}
+
+article p {
+    line-height: 1.5;
+}
+
+article a {
+    color: #1c7ed6;
+}
+
+article img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 15px 0;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+.flash {
+    margin-bottom: 15px;
+    padding: 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+}
+
+form {
+    max-width: 600px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1c7ed6;
+    outline: none;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #1c7ed6;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1864ab;
+}
+
+#posts {
+    max-width: 650px;
+}
+
+#tagbox {
+    margin: 10px 0;
+}
+
+#tagbox span {
+    display: inline-block;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    padding: 5px 8px;
+    background-color: #e7f1fa;
+    border: 1px solid #b8d4ea;
+    border-radius: 4px;
+}
+
+#tagbox button {
+    margin: 0 0 0 5px;
+    padding: 2px 6px;
+    background-color: #777777;
+    font-size: 12px;
+}
+
+#tagbox button:hover {
+    background-color: #555555;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    clear: both;
+}
+
+.post-actions a {
+    display: inline-block;
+    margin: 0;
+    padding: 7px 12px;
+    background-color: #eeeeee;
+    color: #333333;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.post-actions a:hover {
+    background-color: #dddddd;
+}
+
+.post-actions form {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.post-actions button {
+    margin: 0;
+    padding: 7px 12px;
+    background-color: #cc3333;
+}
+
+.post-actions button:hover {
+    background-color: #992222;
+}
+
+article article {
+    margin: 15px 0 0;
+    padding: 15px;
+    background-color: #fafafa;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .nav {
+        padding: 12px 10px;
+    }
+
+    .nav-links a {
+        display: block;
+        margin: 8px 0;
+    }
+
+    main {
+        margin: 12px auto;
+        padding: 0 10px;
+    }
+
+    article,
+    form {
+        padding: 15px;
+    }
+
+    .post-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
 }

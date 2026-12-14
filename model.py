@@ -10,6 +10,7 @@ class Blogs(db.Model):
     user = db.relationship('User',back_populates='posts')
     header = db.Column(db.String(200), nullable=False)
     tags = db.Column(db.String(200), nullable=False)
+    image = db.Column(db.String(200), nullable=True)
     blog = db.Column(db.Text, nullable=False)
     datetime = db.Column(db.DateTime(),nullable=False,default=datetime.now)
     comments = db.relationship('Comments',back_populates='blog',cascade='all, delete-orphan')

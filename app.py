@@ -40,8 +40,12 @@ def register():
 @login_required
 def post(post_id):
     post=db.session.get(Blogs,post_id)
+    if post is None:
+        return redirect(url_for('home'))
     if request.method=='POST':
-        text=request.form['text'].strip()
+        if not current_user.is_authenticated:
+            return redirect(url_for('login'))
+        text = request.form['text'].strip()
         if text:
             comment=Comments(
                 text=text,
@@ -80,7 +84,7 @@ def home():
 @app.route('/profile')
 @login_required
 def profile():
-    posts = Blogs.query.order_by(Blogs.datetime.desc()).all()
+    posts = Blogs.query.filter_by(userid=current_user.id).order_by(Blogs.datetime.desc()).all()
     return render_template('profile.html', posts=posts)
 
 @app.route('/addpost', methods=['GET', 'POST'])
@@ -91,10 +95,19 @@ def addpost():
             user = current_user
             header = request.form['header']
             tags = request.form['tags']
+            imagename = None
+            image = request.files.get('image')
+            if image and image.filename:
+                imagename = image.filename
+                os.makedirs('static/uploads', exist_ok=True)
+                image.save(os.path.join('static/uploads', imagename))
+            else:
+                image=None
             blog = request.form['blog']
             newblog = Blogs(
                 header=header,
                 tags=tags,
+                image=imagename,
                 blog=blog,
                 user=current_user
             )
@@ -107,5 +120,74 @@ def addpost():
             flash('Error')
     return render_template('addpost.html')
 
-if __name__ == '__main__':
+@app.route('/post/<int:post_id>/edit', methods=['GET','POST'])
+@login_required
+def editpost(post_id):
+    post=db.session.get(Blogs, post_id)
+    if post is None or post.userid != current_user.id:
+        return redirect(url_for('home'))
+    if request.method=='POST':
+        post.header=request.form['header']
+        post.tags=request.form['tags']
+        post.blog=request.form['blog']
+        db.session.commit()
+        return redirect(url_for('post', post_id=post.id))
+    return render_template('editpost.html', post=post)
+
+@app.route('/post/<int:post_id>/delete', methods=['POST'])
+@login_required
+def deletepost(post_id):
+    post=db.session.get(Blogs,post_id)
+    if post is not None and post.user==current_user:
+        db.session.delete(post)
+        db.session.commit()
+    return redirect(url_for('profile'))
+
+@app.route('/comment/<int:comment_id>/edit',methods=['GET','POST'])
+@login_required
+def editcomment(comment_id):
+    comment=db.session.get(Comments,comment_id)
+    if comment is None or comment.userid !=current_user.id:
+        return redirect(url_for('home'))
+    if request.method=='POST':
+        comment.text=request.form['text'].strip()
+        if comment.text:
+            db.session.commit()
+        return redirect(url_for('post',post_id=comment.blogid))
+    return render_template('editcomment.html',comment=comment)
+
+@app.route('/comment/<int:comment_id>/delete',methods=['POST'])
+@login_required
+def deletecomment(comment_id):
+    comment=db.session.get(Comments,comment_id)
+    if comment is not None and comment.userid==current_user.id:
+        post_id=comment.blogid
+        db.session.delete(comment)
+        db.session.commit()
+        return redirect(url_for('post',post_id=post_id))
+    return redirect(url_for('home'))
+
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+def editprofile():
+    if request.method=='POST':
+        current_user.username=request.form['username'].strip()
+        current_user.email=request.form['email'].strip()
+        current_user.password=request.form['password']
+        db.session.commit()
+        flash('Profile updated')
+        return redirect(url_for('profile'))
+    return render_template('editprofile.html')
+
+@app.route('/profile/delete',methods=['POST'])
+@login_required
+def deleteprofile():
+    user=db.session.get(User, current_user.id)
+    db.session.delete(user)
+    db.session.commit()
+    logout_user()
+    flash('Your account was deleted')
+    return redirect(url_for('home'))
+
+if __name__=='__main__':
     app.run(debug=True)
